@@ -80,11 +80,6 @@
         .plan(item.id)
         .then((p) => (plan = p))
         .catch(() => {});
-      // Load the plan too, so a known-vendor item can recommend its authorization here.
-      api
-        .plan(item.id)
-        .then((p) => (plan = p))
-        .catch(() => {});
       step = "plan";
       return;
     }
