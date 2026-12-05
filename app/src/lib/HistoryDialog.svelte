@@ -42,7 +42,7 @@
     <div class="body">
       <p class="muted">
         Each removal is a transaction. Undo puts back quarantined files, registry data, tasks and services; it does not
-        re-run an installer (use the System Restore point for that).
+        reverse the uninstaller itself. For that, use a System Restore point if one is available.
       </p>
       {#if message}<p class="ok">{message}</p>{/if}
       {#if error}<p class="error">{error}</p>{/if}

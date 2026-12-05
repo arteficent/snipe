@@ -49,7 +49,7 @@ The screenshots use fictional demo data. To regenerate them, see [Updating scree
   - **Remove threat** stops the running instances, removes the startup entries, tasks and services that launch the file, and quarantines it.
   - **Scan with Defender** gets a Microsoft Defender verdict for a single file.
 - **Deep uninstall.**
-  - Snipe creates a restore point, closes running processes, then runs the uninstaller (MSI, Win32, AppX, DISM, pnputil or a package manager). Uninstallers run inside a job object, and Inno Setup and NSIS uninstallers can run silently.
+  - Select **Create a System Restore point first** if you want one; it is off by default. Snipe closes running processes, then runs the uninstaller (MSI, Win32, AppX, DISM, pnputil or a package manager). Uninstallers run inside a job object, and Inno Setup and NSIS uninstallers can run silently.
   - It then scans for leftovers and scores each one by confidence. You review the list, and selected items are removed with backup.
   - **Force remove** handles programs whose uninstaller is broken or missing.
   - **Remove at restart** removes software that protects itself: Snipe reboots into Safe Mode automatically, deletes it where it cannot defend itself, and reboots back — all with one confirmation.
@@ -76,7 +76,7 @@ Download the latest `Snipe_<version>_x64-setup.exe` (64-bit) or `Snipe_<version>
 3. Select an item to see its details, signature, risk, location and removal methods.
 4. **Uninstall…** walks you through the plan, runs the uninstaller, then shows the leftovers it found so you can review them. High-confidence leftovers are pre-selected.
 5. **Admin session** elevates once, through UAC, so Snipe can scan Windows features and updates and perform removals.
-6. **History** lists past removals. **Undo** restores quarantined files, registry data, tasks and services. Use the System Restore point to roll back an uninstaller itself.
+6. **History** lists past removals. **Undo** restores quarantined files, registry data, tasks and services. To roll back the uninstaller itself, use a System Restore point if one is available.
 
 ### Command-line interface
 

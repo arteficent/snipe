@@ -53,7 +53,7 @@
   let plan = $state<Plan | null>(null);
   let method = $state(0);
   let silent = $state(true);
-  let restorePoint = $state(true);
+  let restorePoint = $state(false);
   let secret = $state("");
   let progress = $state("");
   let notes = $state<string[]>([]);

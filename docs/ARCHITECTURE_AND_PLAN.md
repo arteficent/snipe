@@ -200,7 +200,7 @@ flowchart TD
     A[User selects item(s)] --> B[Preflight<br/>classify protection §5.2]
     B -->|Locked: Windows-owned| X[Block with explanation]
     B -->|Guarded: self-protecting| L[Removal ladder §5.3<br/>authorize, force, or remove at restart]
-    B --> C[Safety snapshot<br/>restore point + pre-scan]
+    B --> C[Safety snapshot<br/>optional restore point + pre-scan]
     C --> D[Stop owning processes & services<br/>Restart Manager API]
     D --> E{Uninstall method}
     E -->|MSI| E1[msiexec /x {GUID} /qn]
@@ -411,7 +411,7 @@ This works like Revo's "traced install": while a new installer runs, record file
 | Mechanism | Implementation |
 |-----------|----------------|
 | Dry run | Every action produces a plan (JSON) that is shown before execution. |
-| System Restore point | `SRSetRestorePoint` before each uninstall batch. |
+| System Restore point | The uninstall dialog requests a restore point only when the user selects it (off by default). Restart cleanup separately requests one before changing boot settings. |
 | Registry backup | Export affected keys to `.reg` (`RegSaveKeyEx` or a custom writer) in `%ProgramData%\Snipe\backups\<txn>`. |
 | File quarantine | **Move** files to `%ProgramData%\Snipe\quarantine\<txn>` with a manifest, then compress in the background. Purge after N days (configurable). |
 | Undo | Restore from the quarantine plus the `.reg` import for a whole transaction. |
