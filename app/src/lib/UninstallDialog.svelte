@@ -55,6 +55,7 @@
   let silent = $state(true);
   let restorePoint = $state(false);
   let secret = $state("");
+  let secret = $state("");
   let progress = $state("");
   let notes = $state<string[]>([]);
   let error = $state<string | null>(null);
@@ -75,6 +76,11 @@
 
   onMount(() => {
     if (restart) {
+      // Load the plan too, so a known-vendor item can recommend its authorization here.
+      api
+        .plan(item.id)
+        .then((p) => (plan = p))
+        .catch(() => {});
       // Load the plan too, so a known-vendor item can recommend its authorization here.
       api
         .plan(item.id)
