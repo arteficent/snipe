@@ -55,7 +55,6 @@
   let silent = $state(true);
   let restorePoint = $state(false);
   let secret = $state("");
-  let secret = $state("");
   let progress = $state("");
   let notes = $state<string[]>([]);
   let error = $state<string | null>(null);
